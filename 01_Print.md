@@ -51,3 +51,23 @@ print("Same line", terminator: "")
 print(" still here")
 ```
 * Output: **Same line still here** (no line break, so the next print continues on the same line).
+
+# Note
+```
+let name = "Manideep"
+
+// 1. Using + (concatenation)
+print("Hello, " + name)
+// Output: Hello, Manideep
+
+// 2. Using , (comma, separate arguments)
+print("Hello", name)
+// Output: Hello Manideep  (note the space)
+
+// 3. Using \() (string interpolation)
+print("Hello, \(name)")
+// Output: Hello, Manideep
+```
+* +: Sticks strings together, no extra space.
+* ,: Adds a space between items by default.
+* \(): Puts the value right where you want it, no fuss.
