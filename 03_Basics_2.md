@@ -1,11 +1,3 @@
-Below is a concise and clear version of the content about **Tuples** and **Optionals** formatted for a Git wiki. Each section includes a brief explanation and a practical example.
-
----
-
-# Swift Tuples and Optionals
-
-This wiki explains Swift's **Tuples** for grouping values and **Optionals** for handling absent values.
-
 ## Tuples
 Tuples group multiple values into a single compound value. The values can be of any type and don’t need to match.
 
