@@ -110,3 +110,133 @@ for (index, value) in shoppingList.enumerated() {
 }
 // Item 1: Six eggs, Item 2: Milk, ...
 ```
+# Swift Collections: Sets
+
+A **set** in Swift is an unordered collection of unique values of the same type. Use sets when order doesn’t matter or to ensure no duplicates.
+
+## Overview
+- **Sets**: Unordered, distinct values.
+- **Type Safety**: Specifies element type (e.g., `Set<Int>`).
+- **Bridging**: `Set` bridges to `NSSet` in Foundation.
+- **Hashable Requirement**: Elements must conform to `Hashable` (e.g., `String`, `Int`, `Double`, `Bool`, enum cases without associated values).
+
+## Set Syntax
+- **Type**: `Set<Element>` (no shorthand like arrays’ `[Element]`).
+
+## Creating Sets
+### Empty Set
+- **Initializer**: `var set = Set<Type>()`.
+- **Empty Literal**: `set = []` (if type is known).
+```swift
+var letters = Set<Character>()
+print("Count: \(letters.count)")  // 0
+letters.insert("a")  // {"a"}
+letters = []  // Empty again
+```
+
+### Array Literal
+- Explicitly declare `Set` type:
+```swift
+var favoriteGenres: Set = ["Rock", "Classical", "Hip hop"]  // Set<String>
+```
+- Type inference requires `Set<Type>` annotation with literals.
+
+## Accessing and Modifying Sets
+### Properties
+- **Count**: `favoriteGenres.count` → number of items.
+- **isEmpty**: `favoriteGenres.isEmpty` → `true` if empty.
+```swift
+print("Count: \(favoriteGenres.count)")  // 3
+print("Empty? \(favoriteGenres.isEmpty)")  // false
+```
+
+### Adding Items
+- **Insert**: `insert(_:)`:
+```swift
+favoriteGenres.insert("Jazz")  // Adds "Jazz"
+```
+
+### Removing Items
+- **Remove**: `remove(_:)` → returns removed item or `nil`:
+```swift
+if let removed = favoriteGenres.remove("Rock") {
+    print("Removed: \(removed)")  // Removed: Rock
+}
+```
+- **Remove All**: `removeAll()`:
+```swift
+favoriteGenres.removeAll()  // Empties set
+```
+
+### Checking Membership
+- **Contains**: `contains(_:)`:
+```swift
+print(favoriteGenres.contains("Funk"))  // false
+```
+
+## Iterating Over Sets
+- **Basic Loop**: Unordered:
+```swift
+for genre in favoriteGenres {
+    print(genre)  // e.g., Jazz, Hip hop, Classical
+}
+```
+- **Sorted**: Use `sorted()` for ordered output:
+```swift
+for genre in favoriteGenres.sorted() {
+    print(genre)  // Classical, Hip hop, Jazz
+}
+```
+
+## Set Operations
+### Fundamental Operations
+- **Union**: `union(_:)` → all values:
+```swift
+let odds: Set = [1, 3, 5, 7, 9]
+let evens: Set = [0, 2, 4, 6, 8]
+print(odds.union(evens).sorted())  // [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+- **Intersection**: `intersection(_:)` → common values:
+```swift
+print(odds.intersection(evens).sorted())  // []
+```
+- **Subtracting**: `subtracting(_:)` → values not in other set:
+```swift
+print(odds.subtracting([3, 5, 7]).sorted())  // [1, 9]
+```
+- **Symmetric Difference**: `symmetricDifference(_:)` → values in either, not both:
+```swift
+print(odds.symmetricDifference([2, 3, 5, 7]).sorted())  // [1, 2, 9]
+```
+
+### Membership and Equality
+- **Equality**: `==` → same values:
+```swift
+let set1: Set = [1, 2]
+let set2: Set = [2, 1]
+print(set1 == set2)  // true
+```
+- **Subset**: `isSubset(of:)`:
+```swift
+let house = Set(["🐶", "🐱"])
+let farm = Set(["🐮", "🐔", "🐑", "🐶", "🐱"])
+print(house.isSubset(of: farm))  // true
+```
+- **Superset**: `isSuperset(of:)`:
+```swift
+print(farm.isSuperset(of: house))  // true
+```
+- **Strict Subset/Superset**: `isStrictSubset(of:)`, `isStrictSuperset(of:)` → not equal:
+```swift
+print(house.isStrictSubset(of: farm))  // true
+```
+- **Disjoint**: `isDisjoint(with:)` → no common values:
+```swift
+let city = Set(["🐦", "🐭"])
+print(farm.isDisjoint(with: city))  // true
+```
+
+## Notes
+- **Hashable**: Custom types need `Hashable` conformance (implement `hash(into:)`).
+- **Order**: Unordered by default; use `sorted()` for order.
+- **Performance**: Efficient for uniqueness and set operations.
