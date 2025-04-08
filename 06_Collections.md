@@ -251,3 +251,114 @@ print(farm.isDisjoint(with: city))  // true
 - **Hashable**: Custom types need `Hashable` conformance (implement `hash(into:)`).
 - **Order**: Unordered by default; use `sorted()` for order.
 - **Performance**: Efficient for uniqueness and set operations.
+
+# Swift Collections: Dictionaries
+
+A **dictionary** in Swift is an unordered collection of key-value pairs, where each key is unique and maps to a value. Use dictionaries for lookups by identifier.
+
+## Overview
+- **Dictionaries**: Unordered key-value associations.
+- **Type Safety**: Keys and values have specific types (e.g., `[String: String]`).
+- **Bridging**: `Dictionary` bridges to `NSDictionary` in Foundation.
+- **Hashable Keys**: Keys must conform to `Hashable` (e.g., `String`, `Int`).
+
+## Dictionary Syntax
+- **Full Type**: `Dictionary<Key, Value>` (e.g., `Dictionary<String, String>`).
+- **Shorthand**: `[Key: Value]` (e.g., `[String: String]`), preferred.
+
+## Creating Dictionaries
+### Empty Dictionary
+- **Initializer**: `var dict: [Key: Value] = [:]`.
+- **Empty Literal**: `dict = [:]` (if type is known).
+```swift
+var namesOfIntegers: [Int: String] = [:]
+print("Count: \(namesOfIntegers.count)")  // 0
+namesOfIntegers[16] = "sixteen"  // [16: "sixteen"]
+namesOfIntegers = [:]  // Empty again
+```
+
+### Dictionary Literal
+- Syntax: `[key1: value1, key2: value2]`.
+```swift
+var airports: [String: String] = ["YYZ": "Toronto Pearson", "DUB": "Dublin"]
+// Type inferred as [String: String]
+```
+
+## Accessing and Modifying Dictionaries
+### Properties
+- **Count**: `airports.count` → number of pairs.
+- **isEmpty**: `airports.isEmpty` → `true` if empty.
+```swift
+print("Count: \(airports.count)")  // 2
+print("Empty? \(airports.isEmpty)")  // false
+```
+
+### Adding/Updating
+- **Subscript**: Adds or updates:
+```swift
+airports["LHR"] = "London"  // Adds
+airports["LHR"] = "London Heathrow"  // Updates
+```
+- **Update Value**: `updateValue(_:forKey:)` → returns old value or `nil`:
+```swift
+if let old = airports.updateValue("Dublin Airport", forKey: "DUB") {
+    print("Old: \(old)")  // Old: Dublin
+}
+```
+
+### Accessing Values
+- **Subscript**: Returns optional:
+```swift
+if let name = airports["DUB"] {
+    print("Airport: \(name)")  // Airport: Dublin Airport
+}
+```
+
+### Removing Items
+- **Subscript**: Set to `nil`:
+```swift
+airports["APL"] = "Apple International"
+airports["APL"] = nil  // Removed
+```
+- **Remove Value**: `removeValue(forKey:)` → returns removed value or `nil`:
+```swift
+if let removed = airports.removeValue(forKey: "DUB") {
+    print("Removed: \(removed)")  // Removed: Dublin Airport
+}
+```
+
+## Iterating Over Dictionaries
+- **Key-Value Pairs**: 
+```swift
+for (code, name) in airports {
+    print("\(code): \(name)")  // e.g., LHR: London Heathrow
+}
+```
+- **Keys**: 
+```swift
+for code in airports.keys {
+    print("Code: \(code)")  // e.g., LHR
+}
+```
+- **Values**: 
+```swift
+for name in airports.values {
+    print("Name: \(name)")  // e.g., London Heathrow
+}
+```
+- **Sorted**: Use `sorted()` on `keys` or `values`:
+```swift
+for code in airports.keys.sorted() {
+    print(code)  // e.g., LHR, YYZ
+}
+```
+- **Array Conversion**: 
+```swift
+let codes = [String](airports.keys)  // ["LHR", "YYZ"]
+let names = [String](airports.values)  // ["London Heathrow", "Toronto Pearson"]
+```
+
+## Notes
+- **Hashable Keys**: Custom key types need `Hashable` conformance.
+- **Order**: Unordered; use `sorted()` for specific ordering.
+- **Optionals**: Subscript returns `Value?` to handle missing keys.
