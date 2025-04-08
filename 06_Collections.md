@@ -223,6 +223,17 @@ let farm = Set(["🐮", "🐔", "🐑", "🐶", "🐱"])
 print(house.isSubset(of: farm))  // true
 ```
 - **Superset**: `isSuperset(of:)`:
+
+The isStrictSubset(of:) method in Swift checks if a set is a strict subset of another set.
+A set A is a strict subset of set B if:
+* All elements of A are contained in B (i.e., A is a subset of B).
+* A is not equal to B (i.e., B must have at least one element that A doesn’t have).
+
+The isStrictSuperset(of:) method checks if a set is a strict superset of another set.
+A set A is a strict superset of set B if:
+* All elements of B are contained in A (i.e., A is a superset of B).
+* A is not equal to B (i.e., A must have at least one element that B doesn’t have).
+
 ```swift
 print(farm.isSuperset(of: house))  // true
 ```
