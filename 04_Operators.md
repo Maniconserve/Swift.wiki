@@ -52,6 +52,7 @@ let (x, y) = (1, 2)  // x is 1, y is 2
 if x == y {  // Use == for comparison
     print("Valid")
 }
+```
 
 ## Arithmetic Operators
 Swift supports four standard arithmetic operators for all number types:
@@ -69,4 +70,3 @@ The remainder operator (`%`) calculates how many multiples of `b` fit into `a` a
 - Known as modulo in other languages, but Swift’s behavior with negative numbers makes it a remainder operation.
 - Formula: `a = (b x multiplier) + remainder`.
 - Ignores the sign of `b` for negative `b`.
-```
