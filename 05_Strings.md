@@ -109,15 +109,3 @@ A complete guide to working with strings and characters in Swift.
   "Hello".hasPrefix("He")  // true
   "Swift".hasSuffix("ft")  // true
   ```
-
-## String Representations
-- **Debugging**: `String(reflecting: value)` for detailed output.
-- **Custom**: Adopt `CustomStringConvertible`:
-  ```swift
-  struct Point: CustomStringConvertible {
-      let x, y: Int
-      var description: String { "(\(x), \(y))" }
-  }
-  let p = Point(x: 3, y: 4)
-  print(p)  // Output: (3, 4)
-  ```
