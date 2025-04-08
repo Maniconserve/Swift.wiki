@@ -117,6 +117,11 @@ Tuples are compared left-to-right, value-by-value, if the types match and the op
 - Limitation: `<` doesn’t work with `Bool` (e.g., `("blue", false) < ("purple", true)` errors).
 - Standard library supports tuples up to 6 elements; beyond that, implement custom operators.
 
+### Note
+- To compare tuples, they must have the same number of elements and the same data types.
+- For equality operators (== and !=), all elements must be compared.
+- For other operators (e.g., <, >, <=, >=), comparison stops at the first differing element in each tuple.
+
 ### Identity Operators
 - `===`: Tests if two references point to the same object.
 - `!==`: Tests if two references point to different objects.
@@ -155,3 +160,141 @@ if hasHeader {
 ### Notes
 - Provides concise code but can reduce readability if overused.
 - Avoid nesting multiple ternary operators in one statement.
+
+# Swift Range Operators
+
+Range operators in Swift provide shortcuts to express a sequence of values.
+
+## Closed Range Operator (`a...b`)
+- **Definition**: Includes all values from `a` to `b` (inclusive).
+- **Requirement**: `a` must not be greater than `b`.
+- **Use Case**: Iterating over a complete range, e.g., in `for-in` loops.
+- **Example**:
+  ```swift
+  for index in 1...5 {
+      print("\(index) times 5 is \(index * 5)")
+  }
+  // Output: 1 times 5 is 5, ..., 5 times 5 is 25
+  ```
+
+## Half-Open Range Operator (`a..<b`)
+- **Definition**: Includes values from `a` up to, but not including, `b`.
+- **Requirement**: `a` must not be greater than `b`. If `a == b`, the range is empty.
+- **Use Case**: Working with zero-based indices, like arrays.
+- **Example**:
+  ```swift
+  let names = ["Anna", "Alex", "Brian", "Jack"]
+  for i in 0..<names.count {
+      print("Person \(i + 1) is \(names[i])")
+  }
+  // Output: Person 1 is Anna, ..., Person 4 is Jack
+  ```
+
+## One-Sided Ranges
+- **Definition**: Extends indefinitely in one direction from a specified value.
+- **Forms**:
+  - `a...`: From `a` to infinity.
+  - `...a`: From negative infinity to `a` (inclusive).
+  - `..<a`: From negative infinity up to, but not including, `a`.
+- **Use Cases**: Array slicing, infinite ranges with conditions.
+- **Examples**:
+  ```swift
+  let names = ["Anna", "Alex", "Brian", "Jack"]
+  for name in names[2...] {  // From index 2 to end
+      print(name)
+  }
+  // Output: Brian, Jack
+
+  for name in names[...2] {  // From start to index 2
+      print(name)
+  }
+  // Output: Anna, Alex, Brian
+
+  for name in names[..<2] {  // From start up to (not including) index 2
+      print(name)
+
+Below is a concise, Markdown-formatted summary of Swift's logical operators (`!`, `&&`, `||`), suitable for a GitHub wiki page. It distills the key points from your input into a clear and structured format.
+
+---
+
+# Swift Logical Operators
+
+Logical operators manipulate Boolean values (`true` and `false`). Swift supports three standard operators:
+
+- **Logical NOT (`!`)**
+- **Logical AND (`&&`)**
+- **Logical OR (`||`)**
+
+## Logical NOT Operator (`!a`)
+- **Definition**: Inverts a Boolean value (`true` → `false`, `false` → `true`).
+- **Syntax**: Prefix operator, no space before the operand.
+- **Example**:
+  ```swift
+  let allowedEntry = false
+  if !allowedEntry {
+      print("ACCESS DENIED")
+  }
+  // Output: ACCESS DENIED ("not allowedEntry" is true)
+  ```
+- **Tip**: Use clear variable names to avoid confusion.
+
+## Logical AND Operator (`a && b`)
+- **Definition**: Returns `true` only if both operands are `true`.
+- **Short-Circuit**: If the left operand is `false`, the right isn’t evaluated.
+- **Example**:
+  ```swift
+  let enteredDoorCode = true
+  let passedRetinaScan = false
+  if enteredDoorCode && passedRetinaScan {
+      print("Welcome!")
+  } else {
+      print("ACCESS DENIED")
+  }
+  // Output: ACCESS DENIED (false because passedRetinaScan is false)
+  ```
+
+## Logical OR Operator (`a || b`)
+- **Definition**: Returns `true` if at least one operand is `true`.
+- **Short-Circuit**: If the left operand is `true`, the right isn’t evaluated.
+- **Example**:
+  ```swift
+  let hasDoorKey = false
+  let knowsOverridePassword = true
+  if hasDoorKey || knowsOverridePassword {
+      print("Welcome!")
+  } else {
+      print("ACCESS DENIED")
+  }
+  // Output: Welcome! (true because knowsOverridePassword is true)
+  ```
+
+## Combining Logical Operators
+- **Syntax**: Chain `&&` and `||` for compound expressions.
+- **Associativity**: Left-associative (evaluates leftmost subexpression first).
+- **Example**:
+  ```swift
+  if enteredDoorCode && passedRetinaScan || hasDoorKey || knowsOverridePassword {
+      print("Welcome!")
+  } else {
+      print("ACCESS DENIED")
+  }
+  // Output: Welcome! (true because knowsOverridePassword is true)
+  ```
+- **Interpretation**: `(enteredDoorCode && passedRetinaScan)` OR `hasDoorKey` OR `knowsOverridePassword`.
+
+## Explicit Parentheses
+- **Purpose**: Enhances readability in complex expressions.
+- **Example**:
+  ```swift
+  if (enteredDoorCode && passedRetinaScan) || hasDoorKey || knowsOverridePassword {
+      print("Welcome!")
+  } else {
+      print("ACCESS DENIED")
+  }
+  // Output: Welcome!
+  ```
+- **Benefit**: Clarifies `(enteredDoorCode && passedRetinaScan)` as a distinct condition.
+
+## Notes
+- **Short-Circuit Evaluation**: Optimizes by skipping unnecessary checks.
+- **Readability**: Favor parentheses over brevity for clarity.
