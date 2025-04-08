@@ -70,3 +70,88 @@ The remainder operator (`%`) calculates how many multiples of `b` fit into `a` a
 - Known as modulo in other languages, but Swift’s behavior with negative numbers makes it a remainder operation.
 - Formula: `a = (b x multiplier) + remainder`.
 - Ignores the sign of `b` for negative `b`.
+
+It seems like you might be asking for a "quick wiki" or concise explanation related to the comparison operators and ternary conditional operator in Swift, perhaps in a Git-friendly format (like Markdown for a GitHub wiki). If I’ve misunderstood, feel free to clarify! Below is a concise, Markdown-formatted summary suitable for a Git wiki page based on the information you provided:
+
+## Comparison Operators
+
+Swift provides the following comparison operators, each returning a `Bool` value (`true` or `false`):
+
+- **Equal to**: `a == b`
+- **Not equal to**: `a != b`
+- **Greater than**: `a > b`
+- **Less than**: `a < b`
+- **Greater than or equal to**: `a >= b`
+- **Less than or equal to**: `a <= b`
+
+### Examples
+```swift
+1 == 1   // true
+2 != 1   // true
+2 > 1    // true
+1 < 2    // true
+1 >= 1   // true
+2 <= 1   // false
+```
+
+### Usage in Conditional Statements
+Comparison operators are commonly used in `if` statements:
+```swift
+let name = "world"
+if name == "world" {
+    print("hello, world")
+} else {
+    print("I'm sorry \(name), but I don't recognize you")
+}
+// Output: "hello, world"
+```
+
+### Tuple Comparison
+Tuples are compared left-to-right, value-by-value, if the types match and the operator applies:
+```swift
+(1, "zebra") < (2, "apple")   // true (1 < 2)
+(3, "apple") < (3, "bird")    // true ("apple" < "bird")
+(4, "dog") == (4, "dog")      // true
+```
+- Works for tuples with `<`, `>`, `<=`, `>=`, `==`, `!=` if all elements support the operator.
+- Limitation: `<` doesn’t work with `Bool` (e.g., `("blue", false) < ("purple", true)` errors).
+- Standard library supports tuples up to 6 elements; beyond that, implement custom operators.
+
+### Identity Operators
+- `===`: Tests if two references point to the same object.
+- `!==`: Tests if two references point to different objects.
+
+---
+
+## Ternary Conditional Operator
+
+The ternary operator (`question ? answer1 : answer2`) is a concise alternative to an `if-else` statement.
+
+### Syntax
+- If `question` is `true`, evaluates and returns `answer1`.
+- If `question` is `false`, evaluates and returns `answer2`.
+
+### Example
+```swift
+let contentHeight = 40
+let hasHeader = true
+let rowHeight = contentHeight + (hasHeader ? 50 : 20)
+// rowHeight = 90
+```
+
+### Equivalent `if-else`
+```swift
+let contentHeight = 40
+let hasHeader = true
+let rowHeight: Int
+if hasHeader {
+    rowHeight = contentHeight + 50
+} else {
+    rowHeight = contentHeight + 20
+}
+// rowHeight = 90
+```
+
+### Notes
+- Provides concise code but can reduce readability if overused.
+- Avoid nesting multiple ternary operators in one statement.
