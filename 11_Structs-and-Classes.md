@@ -126,10 +126,3 @@
   }  // Prints "Same VideoMode instance"
   ```
 - **Distinction**: `===` checks identity; `==` checks value equality (customizable via Equivalence Operators).
-
----
-
-## Pointers
-- **Comparison**: Swift references resemble C/C++ pointers but don’t point directly to memory addresses or require `*`.
-- **Behavior**: Defined like regular constants/variables; no explicit dereferencing.
-- **Manual Management**: Use Swift’s pointer/buffer types for direct memory interaction (see Manual Memory Management).
