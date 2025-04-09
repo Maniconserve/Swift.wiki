@@ -1,5 +1,3 @@
-# Swift Control Flow Wiki
-
 ## Introduction to Control Flow
 - Swift provides various control flow tools to manage the execution of code.
 - Includes loops (`for-in`, `while`), conditionals (`if`, `switch`), and control transfer statements (`break`, `continue`, etc.).
