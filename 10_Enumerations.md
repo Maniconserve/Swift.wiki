@@ -69,9 +69,6 @@
   // Output: coffee, tea, juice
   ```
 - **Use Case**: Useful for generating collections of all enum cases dynamically.
-
-Below is a GitHub Wiki-style summary of the key topics and points about Swift enumerations, focusing on associated values, raw values, implicitly assigned raw values, initialization from raw values, and recursive enumerations. Each section is concise and structured for quick reference.
-
 ---
 
 ## Associated Values
