@@ -189,22 +189,7 @@
   }
   let giraffe = Animal(species: "Giraffe")  // Animal?
   ```
-- **Enums**: Can use failable initializers to match cases.
-  - **Example**:
-    ```swift
-    enum TemperatureUnit {
-        case kelvin, celsius, fahrenheit
-        init?(symbol: Character) {
-            switch symbol {
-            case "K": self = .kelvin
-            case "C": self = .celsius
-            case "F": self = .fahrenheit
-            default: return nil
-            }
-        }
-    }
-    ```
-- **Raw Values**: Enums with raw values get `init?(rawValue:)` automatically.
+
 - **Propagation**: Failable initializers can delegate to other failable/nonfailable initializers.
   - **Example**:
     ```swift
@@ -269,12 +254,3 @@
   }
   let board = Chessboard()
   ```
-
----
-
-### Key Takeaways
-- **Initialization**: Ensures instances are ready with initialized properties.
-- **Flexibility**: Custom initializers, optional properties, and delegation enhance setup.
-- **Classes**: Use designated/convenience initializers with two-phase process and inheritance rules.
-- **Failable**: Handle failure cases with `init?`.
-- **Closures**: Provide dynamic default values.
