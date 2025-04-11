@@ -59,104 +59,235 @@
 
 ---
 
-## Macro Declarations
-- **Definition**: Macros have separate declarations and implementations.
-- **Syntax**: `macro` keyword with name, parameters, and roles.
-- **Roles**: Define where macros apply and what they generate (e.g., `@freestanding`, `@attached`).
-- **Example**:
-  ```swift
-  @freestanding(expression)
-  public macro stringify<T>(_ value: T) -> (T, String) = 
-      #externalMacro(module: "MyMacros", type: "StringifyMacro")
-  ```
-  - Declares `#stringify`, which returns a tuple of the input value and its string representation.
-  - `#externalMacro` links to the implementation in `MyMacros` module.
-- **Naming**:
-  - Freestanding: Lower camel case (e.g., `#stringify`).
-  - Attached: Upper camel case (e.g., `@OptionSet`).
-- **Visibility**: Always `public` since macros are used across modules.
+<html>
+<body>
+<h2>🛠 How to Create a Custom Macro</h2>
+<h3>📁 Project Structure (after <code inline="">swift package init --type=macro</code>)</h3>
+<pre><code>MyMacroPackage/
+├── Sources/
+│   ├── MyMacroMacros/       ← Macro logic here
+│   └── MyMacroPlugin/       ← Macro registration here
+└── Tests/
+    └── MyMacroTests/        ← Unit tests for macro
+</code></pre>
+<hr>
+<h3>1️⃣ Define Your Macro</h3>
+<pre><code class="language-swift">// Sources/MyMacroMacros/LogMacro.swift
+
+import SwiftSyntax
+import SwiftSyntaxBuilder
+import SwiftSyntaxMacros
+
+public struct LogMacro: ExpressionMacro {
+    public static func expansion(
+        of node: MacroExpansionExprSyntax,
+        in context: some MacroExpansionContext
+    ) throws -&gt; ExprSyntax {
+        let arg = node.argumentList.first?.expression.description ?? "\"\""
+        return "print(\"📍 [\\(#file):\\(#line) \\(#function)] - \\(\(arg))\")"
+    }
+}
+</code></pre>
+<hr>
+<h3>2️⃣ Register Macro</h3>
+<pre><code class="language-swift">// Sources/MyMacroPlugin/MyMacroPlugin.swift
+
+import SwiftCompilerPlugin
+import SwiftSyntaxMacros
+import MyMacroMacros
+
+@main
+struct MyMacroPlugin: CompilerPlugin {
+    let providingMacros: [Macro.Type] = [
+        LogMacro.self
+    ]
+}
+</code></pre>
+<hr>
+<h3>3️⃣ Declare Macro for Use</h3>
+<p>In the target/app where you want to use it:</p>
+<pre><code class="language-swift">@freestanding(expression)
+macro log(_ message: String) = #externalMacro(module: "MyMacroMacros", type: "LogMacro")
+</code></pre>
+<hr>
+<h3>4️⃣ Use the Macro</h3>
+<pre><code class="language-swift">func greet() {
+    #log("Welcome to macros!")
+}
+</code></pre>
+<hr>
+<h2>✅ Example Output</h2>
+<p>Calling <code inline="">greet()</code> would print:</p>
+<pre><code>📍 [main.swift:12 greet()] - Welcome to macros!
+</code></pre>
+</body>
+</html>
+Great! Let’s walk through creating a **custom attached macro** in Swift using a **step-by-step guide** with a real example.
 
 ---
 
-## Macro Expansion
-- **Process**: 
-  1. Compiler builds an Abstract Syntax Tree (AST) from source code.
-  2. Sends macro-related AST parts to the macro implementation.
-  3. Replaces macro calls with expanded code.
-  4. Continues compilation with the updated AST.
-- **Validation**: Ensures input and output are valid Swift syntax and types.
-- **Example**:
-  ```swift
-  let code = #fourCharacterCode("ABCD")
-  ```
-  - Expands to: `let code = 1145258561 as UInt32`.
-  - `#fourCharacterCode` converts a 4-character string to a `UInt32` based on ASCII values.
-- **Order**: Outer macros expand before inner ones if nested.
+## 📌 What is an Attached Macro?
+
+An **attached macro** is applied to a Swift declaration (e.g., a struct or class) and can generate:
+- New members → `@attached(member)`
+- Peer declarations → `@attached(peer)`
+- Protocol conformances → `@attached(conformance)`
+- Accessors → `@attached(accessor)`
 
 ---
 
-## Implementing a Macro
-- **Components**:
-  - **Implementation**: A type (e.g., struct) that generates the expanded code using SwiftSyntax.
-  - **Declaration**: A library exposing the macro as API.
-- **Setup**:
-  - Use Swift Package Manager: `swift package init --type macro`.
-  - Add dependencies: `SwiftSyntaxMacros`, `SwiftCompilerPlugin`.
-- **Example**:
-  ```swift
-  import SwiftSyntax
-  import SwiftSyntaxMacros
+## 🎯 Example: `@AutoInit` Macro
 
-  public struct StringifyMacro: ExpressionMacro {
-      public static func expansion(
-          of node: some FreestandingMacroExpansionSyntax,
-          in context: some MacroExpansionContext
-      ) -> ExprSyntax {
-          guard let arg = node.argumentList.first?.expression else {
-              fatalError("Missing argument")
-          }
-          return "(\(arg), \(literal: String(describing: arg)))"
-      }
-  }
-
-  // In MyMacros.swift
-  import SwiftCompilerPlugin
-
-  @main
-  struct MyMacros: CompilerPlugin {
-      var providingMacros: [Macro.Type] = [StringifyMacro.self]
-  }
-  ```
-  - Usage: `#stringify(42)` expands to `(42, "42")`.
-  - **How It Works**: Takes an argument, returns a tuple with the value and its string form.
-- **Sandbox**: Runs in a restricted environment (no file/network access) for safety.
+We'll create a macro called `@AutoInit` that **automatically adds an initializer** to a struct with properties.
 
 ---
 
-## Developing and Debugging Macros
-- **Testing**: Macros are testable since they transform ASTs deterministically.
-- **Tools**: Use `SwiftSyntax` to create input ASTs and check output descriptions.
-- **Example**:
-  ```swift
-  import SwiftSyntax
-  import SwiftSyntaxMacros
-
-  let source: SourceFileSyntax = """
-      let x = #stringify(42)
-  """
-  let context = BasicMacroExpansionContext(sourceFiles: [source: .init(moduleName: "Test", fullFilePath: "test.swift")])
-  let expanded = source.expand(macros: ["stringify": StringifyMacro.self], in: context)
-  let expected = """
-      let x = (42, "42")
-  """
-  assert(expanded.description == expected)
-  ```
-  - Tests that `#stringify(42)` expands correctly to `(42, "42")`.
-- **Debugging**: Check expansion errors as compilation errors; use AST descriptions for verification.
+## 🧠 Step-by-Step Setup
 
 ---
 
-### Notes
-- **Requirements**: Swift 5.9+ for macro support.
-- **Use Cases**: Automate boilerplate (e.g., `@OptionSet`), generate values (e.g., `#stringify`), or issue warnings (e.g., `#warning`).
-- **Safety**: Strict validation and sandboxing ensure predictable behavior.
+### 🛠 Step 1: Create a macro package
+
+```bash
+swift package init --type=macro
+```
+
+---
+
+### 📁 Project Structure (after init)
+
+```
+MyMacro/
+├── Package.swift
+├── Sources/
+│   ├── MyMacroMacros/
+│   │   └── AutoInitMacro.swift  ← our custom macro logic
+│   └── MyMacroPlugin/
+│       └── MyMacroPlugin.swift  ← plugin registration
+└── Tests/
+    └── MyMacroTests/
+```
+
+---
+
+### ✏️ Step 2: Define the Macro Logic (`AutoInitMacro.swift`)
+
+```swift
+import SwiftSyntax
+import SwiftSyntaxBuilder
+import SwiftSyntaxMacros
+
+public struct AutoInitMacro: MemberMacro {
+    public static func expansion(
+        of node: AttributeSyntax,
+        providingMembersOf declaration: some DeclGroupSyntax,
+        in context: some MacroExpansionContext
+    ) throws -> [DeclSyntax] {
+        guard let structDecl = declaration.as(StructDeclSyntax.self) else {
+            return []
+        }
+
+        let properties = structDecl.memberBlock.members
+            .compactMap { $0.decl.as(VariableDeclSyntax.self) }
+            .filter { $0.bindings.first?.accessor == nil }
+
+        let params = properties.compactMap { prop in
+            guard let name = prop.bindings.first?.pattern.as(IdentifierPatternSyntax.self)?.identifier.text,
+                  let type = prop.bindings.first?.typeAnnotation?.type.description else { return nil }
+            return "\(name): \(type)"
+        }.joined(separator: ", ")
+
+        let assignments = properties.compactMap { prop in
+            guard let name = prop.bindings.first?.pattern.as(IdentifierPatternSyntax.self)?.identifier.text else { return nil }
+            return "self.\(name) = \(name)"
+        }.joined(separator: "\n    ")
+
+        let initDecl = """
+        init(\(params)) {
+            \(assignments)
+        }
+        """
+
+        return [DeclSyntax(stringLiteral: initDecl)]
+    }
+}
+```
+
+---
+
+### 🧩 Step 3: Register the Macro (`MyMacroPlugin.swift`)
+
+```swift
+import SwiftCompilerPlugin
+import SwiftSyntaxMacros
+import MyMacroMacros
+
+@main
+struct MyMacroPlugin: CompilerPlugin {
+    let providingMacros: [Macro.Type] = [
+        AutoInitMacro.self
+    ]
+}
+```
+
+---
+
+### 📦 Step 4: Update `Package.swift`
+
+Make sure it includes:
+
+```swift
+.target(
+    name: "MyMacroMacros",
+    dependencies: [
+        .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+        .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+    ]
+),
+.target(
+    name: "MyMacroPlugin",
+    dependencies: [
+        "MyMacroMacros",
+        .product(name: "SwiftCompilerPlugin", package: "swift-syntax")
+    ]
+)
+```
+
+Also add `swift-syntax` as a dependency in `dependencies`.
+
+---
+
+### 💬 Step 5: Declare the macro for use in another module
+
+In your app or test project:
+
+```swift
+@attached(member)
+macro AutoInit() = #externalMacro(module: "MyMacroMacros", type: "AutoInitMacro")
+```
+
+---
+
+### ✅ Step 6: Use the macro
+
+```swift
+@AutoInit
+struct Person {
+    var name: String
+    var age: Int
+}
+```
+
+This will expand into:
+
+```swift
+struct Person {
+    var name: String
+    var age: Int
+
+    init(name: String, age: Int) {
+        self.name = name
+        self.age = age
+    }
+}
+```
