@@ -113,14 +113,3 @@ let heartSymbol = BlackjackCard.Suit.hearts.rawValue
 print(heartSymbol)
 // Output: ♡
 ```
-
----
-
-## 5. Key Points
-
--  **Organization**: Group related types to reduce global namespace clutter.
--  **Encapsulation**: Keeps supporting logic tightly coupled with the parent.
--  **Flexibility**: Can be nested as deeply as necessary.
--  **Access Control**: Inherits access level from the parent unless explicitly changed.
-
----
