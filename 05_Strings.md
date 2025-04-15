@@ -1,7 +1,6 @@
 ## Overview
 - **String**: A sequence of characters (e.g., `"hello"`). Type: `String` (a value-type struct).
 - **Character**: A single extended grapheme cluster (e.g., `"é"`, `"👨‍🚀"`). Type: `Character`.
-- Swift strings are Unicode-compliant, bridging to `NSString` when needed.
 
 ## String Literals
 - **Single-line**: Enclosed in double quotes: `"hello"`.
