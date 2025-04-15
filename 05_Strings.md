@@ -1,7 +1,3 @@
-# Swift Strings and Characters
-
-A complete guide to working with strings and characters in Swift.
-
 ## Overview
 - **String**: A sequence of characters (e.g., `"hello"`). Type: `String` (a value-type struct).
 - **Character**: A single extended grapheme cluster (e.g., `"é"`, `"👨‍🚀"`). Type: `Character`.
