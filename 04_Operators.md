@@ -1,7 +1,3 @@
-# Swift Operators
-
-This wiki covers Swift’s operator types and the assignment operator.
-
 ## Operator Types
 Operators manipulate values (operands) and are classified by the number of targets they affect:
 
@@ -157,10 +153,6 @@ if hasHeader {
 // rowHeight = 90
 ```
 
-### Notes
-- Provides concise code but can reduce readability if overused.
-- Avoid nesting multiple ternary operators in one statement.
-
 # Swift Range Operators
 
 Range operators in Swift provide shortcuts to express a sequence of values.
@@ -212,10 +204,6 @@ Range operators in Swift provide shortcuts to express a sequence of values.
 
   for name in names[..<2] {  // From start up to (not including) index 2
       print(name)
-
-Below is a concise, Markdown-formatted summary of Swift's logical operators (`!`, `&&`, `||`), suitable for a GitHub wiki page. It distills the key points from your input into a clear and structured format.
-
----
 
 # Swift Logical Operators
 
@@ -295,6 +283,4 @@ Logical operators manipulate Boolean values (`true` and `false`). Swift supports
   ```
 - **Benefit**: Clarifies `(enteredDoorCode && passedRetinaScan)` as a distinct condition.
 
-## Notes
-- **Short-Circuit Evaluation**: Optimizes by skipping unnecessary checks.
-- **Readability**: Favor parentheses over brevity for clarity.
+
